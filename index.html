@@ -12,7 +12,7 @@
             <button class="boton" onclick="agregarNumero('7')">7</button>
             <button class="boton" onclick="agregarNumero('8')">8</button>
             <button class="boton" onclick="agregarNumero('9')">9</button>
-            <button class="boton" onclick="limpiarnumeros()">C</button>
+            <button class="boton" onclick="limpiarNumeros()">C</button> 
             <button class="boton" onclick="agregarNumero('4')">4</button>
             <button class="boton" onclick="agregarNumero('5')">5</button>
             <button class="boton" onclick="agregarNumero('6')">6</button>
@@ -34,7 +34,7 @@
         let numAnterior = '';
         let calculo = false;
 
-        function limpiarnumeros() {
+        function limpiarNumeros() {
             numActual = '';
             numAnterior = '';
             opActual = '';
@@ -68,7 +68,9 @@
         }
 
         function calcular() {
-            if (numAnterior === '' || numActual === '') return;
+            if (numAnterior === '' || numActual === ''){
+                    return;
+            }
             let resultado;
             let ant = parseFloat(numAnterior);
             let act = parseFloat(numActual);
