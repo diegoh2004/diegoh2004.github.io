@@ -47,6 +47,8 @@ h1{
             font-style: italic;
             padding: 20px;
             border-radius: 50%;
-            
-            
         }
+        .boton:active{
+            background-color: #1e2020;
+        }
+        
