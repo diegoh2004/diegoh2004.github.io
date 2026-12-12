@@ -12,7 +12,7 @@
             <button class="boton" onclick="agregarNumero('7')">7</button>
             <button class="boton" onclick="agregarNumero('8')">8</button>
             <button class="boton" onclick="agregarNumero('9')">9</button>
-            <button class="boton" onclick="clearnumeros()">C</button>
+            <button class="boton" onclick="limpiarnumeros()">C</button>
             <button class="boton" onclick="agregarNumero('4')">4</button>
             <button class="boton" onclick="agregarNumero('5')">5</button>
             <button class="boton" onclick="agregarNumero('6')">6</button>
@@ -32,8 +32,9 @@
         let numActual = '';
         let opActual = '';
         let numAnterior = '';
+        let calculo = false;
 
-        function clearnumeros() {
+        function limpiarnumeros() {
             numActual = '';
             numAnterior = '';
             opActual = '';
@@ -41,8 +42,17 @@
         }
 
         function agregarNumero(num) {
-            numActual += num;
-            document.getElementById('numeros').value = `${numAnterior} ${opActual} ${numActual}`;
+            if (calculo === false){
+                numActual += num;
+                document.getElementById('numeros').value = `${numAnterior} ${opActual} ${numActual}`;
+            }
+            else {
+                numActual = '';
+                document.getElementById('numeros').value = '';
+                calculo = false;
+                numActual += num;
+                document.getElementById('numeros').value = `${numAnterior} ${opActual} ${numActual}`;
+            }
         }
 
         function agregarOperacion(op) {
@@ -88,6 +98,7 @@
             opActual = '';
             numAnterior = '';
             document.getElementById('numeros').value = numActual;
+            calculo = true;
         }
 
 
